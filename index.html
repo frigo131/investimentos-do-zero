@@ -1,0 +1,835 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Investimentos do Zero | Comece a Investir</title>
+
+<meta name="description"
+content="Aprenda os primeiros passos para começar a investir com o e-book Investimentos do Zero.">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#050b08;
+    color:white;
+    line-height:1.6;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(5,11,8,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid #183024;
+}
+
+.nav{
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:21px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#20d66b;
+}
+
+.nav-button{
+    background:#20d66b;
+    color:#031108;
+    padding:11px 20px;
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+    min-height:680px;
+    display:flex;
+    align-items:center;
+    background:
+    radial-gradient(circle at 80% 20%,rgba(32,214,107,.18),transparent 35%),
+    radial-gradient(circle at 10% 80%,rgba(212,168,60,.08),transparent 30%);
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 15px;
+    border-radius:30px;
+    background:#12291c;
+    border:1px solid #245c3b;
+    color:#69e79b;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+h1{
+    font-size:clamp(45px,6vw,72px);
+    line-height:1.02;
+    letter-spacing:-3px;
+}
+
+h1 span{
+    color:#20d66b;
+}
+
+.hero-text{
+    color:#aab8b0;
+    font-size:19px;
+    margin:25px 0;
+    max-width:620px;
+}
+
+.cta{
+    display:inline-block;
+    background:linear-gradient(135deg,#20d66b,#12a94e);
+    color:#031108;
+    padding:17px 28px;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:900;
+    text-decoration:none;
+    box-shadow:0 10px 35px rgba(32,214,107,.25);
+    transition:.2s;
+}
+
+.cta:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 45px rgba(32,214,107,.4);
+}
+
+.trust{
+    margin-top:20px;
+    color:#87968d;
+    font-size:13px;
+}
+
+/* BOOK */
+
+.book-area{
+    display:flex;
+    justify-content:center;
+}
+
+.book{
+    width:300px;
+    height:400px;
+    padding:30px;
+    border-radius:10px 20px 20px 10px;
+    background:
+    radial-gradient(circle at 80% 10%,rgba(32,214,107,.25),transparent 30%),
+    linear-gradient(145deg,#143923,#07130c);
+    border:1px solid #31583f;
+    box-shadow:30px 30px 70px rgba(0,0,0,.6);
+    transform:rotate(4deg);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.book small{
+    color:#f1ca61;
+    letter-spacing:2px;
+    font-weight:bold;
+}
+
+.book h2{
+    font-size:39px;
+    line-height:1;
+}
+
+.graph{
+    color:#20d66b;
+    font-size:80px;
+    font-weight:bold;
+}
+
+/* SECTIONS */
+
+section{
+    padding:90px 0;
+}
+
+.dark{
+    background:#08110c;
+    border-top:1px solid #14241b;
+    border-bottom:1px solid #14241b;
+}
+
+.center{
+    text-align:center;
+}
+
+.kicker{
+    color:#20d66b;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.section-title{
+    font-size:clamp(32px,4vw,50px);
+    line-height:1.1;
+}
+
+.lead{
+    color:#9eaca5;
+    max-width:700px;
+    margin:15px auto 0;
+}
+
+/* CARDS */
+
+.cards{
+    margin-top:45px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    padding:27px;
+    background:#0d1b14;
+    border:1px solid #1a3023;
+    border-radius:18px;
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    border-color:#247342;
+}
+
+.icon{
+    font-size:32px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#8f9e95;
+    font-size:14px;
+}
+
+/* PROBLEMS */
+
+.problems{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-top:40px;
+}
+
+.problem{
+    padding:25px;
+    background:#0c1912;
+    border:1px solid #193023;
+    border-radius:16px;
+}
+
+.problem strong{
+    display:block;
+    margin-bottom:7px;
+}
+
+.problem p{
+    color:#99a79f;
+}
+
+/* CHECKLIST */
+
+.checklist{
+    max-width:850px;
+    margin:40px auto 0;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.check{
+    padding:18px;
+    background:#0c1912;
+    border:1px solid #193023;
+    border-radius:12px;
+}
+
+.check span{
+    color:#20d66b;
+    font-weight:bold;
+    margin-right:8px;
+}
+
+/* OFFER */
+
+.offer{
+    background:
+    radial-gradient(circle at 50% 0%,rgba(32,214,107,.18),transparent 45%),
+    #07120c;
+}
+
+.offer-box{
+    max-width:850px;
+    margin:auto;
+    padding:60px 30px;
+    text-align:center;
+    border-radius:25px;
+    border:1px solid #285c3b;
+    background:#0b1a12;
+    box-shadow:0 30px 80px rgba(0,0,0,.4);
+}
+
+.offer-box h2{
+    font-size:clamp(35px,5vw,55px);
+    line-height:1.05;
+}
+
+.offer-box p{
+    color:#9eaca5;
+    max-width:650px;
+    margin:18px auto 28px;
+}
+
+/* FAQ */
+
+.faq{
+    max-width:800px;
+    margin:40px auto;
+}
+
+details{
+    border-bottom:1px solid #203127;
+    padding:20px 5px;
+}
+
+summary{
+    cursor:pointer;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+}
+
+details p{
+    color:#9aa89f;
+    margin-top:12px;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px 0;
+    text-align:center;
+    color:#748279;
+    border-top:1px solid #17261d;
+    font-size:13px;
+}
+
+.disclaimer{
+    max-width:800px;
+    margin:12px auto 0;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .nav-button{
+        padding:9px 14px;
+        font-size:12px;
+    }
+
+    .hero{
+        padding:60px 0;
+    }
+
+    .hero-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-text{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .book{
+        width:270px;
+        height:360px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .problems{
+        grid-template-columns:1fr;
+    }
+
+    .checklist{
+        grid-template-columns:1fr;
+    }
+
+    h1{
+        letter-spacing:-2px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="container nav">
+
+<div class="logo">
+Investimentos <span>do Zero</span>
+</div>
+
+<a class="nav-button"
+href="https://pay.kiwify.com.br/9sjnoz2"
+target="_blank">
+Comprar
+</a>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="container hero-grid">
+
+<div>
+
+<div class="badge">
+📘 GUIA PARA INICIANTES
+</div>
+
+<h1>
+Aprenda a investir
+<span>do zero.</span>
+</h1>
+
+<p class="hero-text">
+Você não precisa ser especialista em finanças para começar a entender investimentos.
+Conheça os conceitos básicos, os principais tipos de investimentos e os primeiros passos para organizar sua jornada financeira.
+</p>
+
+<a class="cta"
+href="https://pay.kiwify.com.br/9sjnoz2"
+target="_blank">
+QUERO MEU E-BOOK 🚀
+</a>
+
+<div class="trust">
+✓ Produto digital &nbsp; • &nbsp;
+✓ Conteúdo para iniciantes &nbsp; • &nbsp;
+✓ Acesso após a compra
+</div>
+
+</div>
+
+
+<div class="book-area">
+
+<div class="book">
+
+<small>
+GUIA PRÁTICO
+</small>
+
+<h2>
+INVESTIMENTOS<br>
+DO ZERO
+</h2>
+
+<div class="graph">
+↗
+</div>
+
+<small>
+COMECE SUA JORNADA
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PROBLEMA -->
+
+<section class="dark">
+
+<div class="container">
+
+<div class="center">
+
+<div class="kicker">
+POR ONDE COMEÇAR?
+</div>
+
+<h2 class="section-title">
+Quer investir, mas não sabe por onde começar?
+</h2>
+
+<p class="lead">
+Antes de colocar seu dinheiro em qualquer investimento,
+é importante entender como eles funcionam.
+</p>
+
+</div>
+
+
+<div class="problems">
+
+<div class="problem">
+<strong>❓ Não sabe qual escolher?</strong>
+<p>Conheça diferentes tipos de investimentos e entenda suas características.</p>
+</div>
+
+<div class="problem">
+<strong>🛡️ Tem medo de perder dinheiro?</strong>
+<p>Aprenda conceitos importantes sobre risco e diversificação.</p>
+</div>
+
+<div class="problem">
+<strong>📚 Não entende os termos?</strong>
+<p>Descubra o significado dos principais conceitos do mercado financeiro.</p>
+</div>
+
+<div class="problem">
+<strong>💰 Acha que precisa de muito dinheiro?</strong>
+<p>Aprenda como pensar nos primeiros passos de acordo com sua realidade.</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTEUDO -->
+
+<section>
+
+<div class="container">
+
+<div class="center">
+
+<div class="kicker">
+DENTRO DO E-BOOK
+</div>
+
+<h2 class="section-title">
+O que você vai aprender
+</h2>
+
+<p class="lead">
+Um conteúdo desenvolvido para ajudar iniciantes a construir uma base sobre investimentos.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">📈</div>
+<h3>Tipos de investimentos</h3>
+<p>
+Conheça opções como renda fixa, ações, ETFs, FIIs e outras alternativas.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">💰</div>
+<h3>Começar com pouco</h3>
+<p>
+Entenda como criar o hábito de investir respeitando sua realidade financeira.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🛡️</div>
+<h3>Riscos</h3>
+<p>
+Aprenda por que investimentos possuem riscos e o que observar antes de investir.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<h3>Diversificação</h3>
+<p>
+Entenda por que diversificar pode ser importante para uma carteira.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🎯</div>
+<h3>Objetivos</h3>
+<p>
+Aprenda a relacionar seus investimentos aos seus objetivos financeiros.
+</p>
+</div>
+
+<div class="card">
+<div class="icon">🚀</div>
+<h3>Primeiros passos</h3>
+<p>
+Tenha um caminho simples para começar a estudar o mundo dos investimentos.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CHECKLIST -->
+
+<section class="dark">
+
+<div class="container">
+
+<div class="center">
+
+<div class="kicker">
+CONTEÚDO PRÁTICO
+</div>
+
+<h2 class="section-title">
+Mais do que teoria: um ponto de partida.
+</h2>
+
+</div>
+
+
+<div class="checklist">
+
+<div class="check">
+<span>✓</span>
+Como organizar suas finanças
+</div>
+
+<div class="check">
+<span>✓</span>
+O que são risco e liquidez
+</div>
+
+<div class="check">
+<span>✓</span>
+Como funcionam os juros compostos
+</div>
+
+<div class="check">
+<span>✓</span>
+Como comparar investimentos
+</div>
+
+<div class="check">
+<span>✓</span>
+Erros comuns de iniciantes
+</div>
+
+<div class="check">
+<span>✓</span>
+Por que diversificação importa
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- OFERTA -->
+
+<section class="offer">
+
+<div class="container">
+
+<div class="offer-box">
+
+<div class="kicker">
+COMECE AGORA
+</div>
+
+<h2>
+Dê o primeiro passo para entender investimentos.
+</h2>
+
+<p>
+Tenha acesso ao e-book
+<strong>Investimentos do Zero</strong>
+e comece sua jornada de aprendizado financeiro.
+</p>
+
+<a class="cta"
+href="https://pay.kiwify.com.br/9sjnoz2"
+target="_blank">
+QUERO MEU E-BOOK AGORA 🚀
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section class="dark">
+
+<div class="container">
+
+<div class="center">
+
+<div class="kicker">
+DÚVIDAS
+</div>
+
+<h2 class="section-title">
+Perguntas frequentes
+</h2>
+
+</div>
+
+
+<div class="faq">
+
+<details>
+<summary>
+Preciso entender de investimentos?
+</summary>
+
+<p>
+Não. O material foi desenvolvido pensando principalmente em quem está começando.
+</p>
+
+</details>
+
+
+<details>
+<summary>
+Posso começar com pouco dinheiro?
+</summary>
+
+<p>
+O e-book aborda os primeiros passos e a importância de investir de acordo com sua realidade financeira.
+</p>
+
+</details>
+
+
+<details>
+<summary>
+O e-book garante lucro?
+</summary>
+
+<p>
+Não. Nenhum investimento pode garantir lucro. O material possui finalidade exclusivamente educacional.
+</p>
+
+</details>
+
+
+<details>
+<summary>
+Como faço para comprar?
+</summary>
+
+<p>
+Clique em qualquer botão de compra desta página para acessar o checkout e concluir sua compra.
+</p>
+
+</details>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+<div class="container">
+
+<strong>
+Investimentos do Zero © 2026
+</strong>
+
+<p class="disclaimer">
+Este material possui finalidade exclusivamente educacional e não constitui recomendação individual de investimento.
+Investimentos possuem riscos e rentabilidade passada não garante resultados futuros.
+</p>
+
+</div>
+
+</footer>
+
+
+</body>
+</html>
+```
